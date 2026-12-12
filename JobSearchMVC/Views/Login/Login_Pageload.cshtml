@@ -1,0 +1,199 @@
+﻿@model JobSearchMVC.Models.LoginCls
+@{
+    ViewBag.Title = "Sign In";
+}
+
+<style>
+    .login-page-wrapper {
+        min-height: calc(100vh - 68px);
+        background: linear-gradient(180deg, #e8f1fc 0%, #f8fafd 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+    }
+
+    .login-card {
+        background: #ffffff;
+        width: 100%;
+        max-width: 430px;
+        border: 1px solid #e2e8f0;
+        border-top: 4px solid #2557A7;
+        border-radius: 16px;
+        padding: 36px 32px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 26px;
+    }
+
+    .login-icon-badge {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: #eff6ff;
+        color: #2557A7;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        margin-bottom: 14px;
+    }
+
+    .login-header h2 {
+        font-size: 1.55rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 0 0 6px;
+    }
+
+    .login-header p {
+        font-size: 0.92rem;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .login-form-group {
+        margin-bottom: 18px;
+    }
+
+        .login-form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+    .login-input-wrap {
+        position: relative;
+    }
+
+        .login-input-wrap i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        .login-input-wrap input {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: 44px;
+            padding: 0 14px 0 40px !important;
+            margin-bottom: 0 !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 10px !important;
+            font-size: 0.95rem;
+            color: #1e293b;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+            .login-input-wrap input:focus {
+                border-color: #2557A7 !important;
+                box-shadow: 0 0 0 3px rgba(37, 87, 167, 0.14) !important;
+                outline: none;
+            }
+
+    .btn-login-submit {
+        width: 100%;
+        height: 46px;
+        background-color: #2557A7 !important;
+        color: #ffffff !important;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.98rem;
+        cursor: pointer;
+        margin-top: 6px;
+        transition: background-color 0.2s ease;
+    }
+
+        .btn-login-submit:hover {
+            background-color: #164081 !important;
+        }
+
+    .login-error-alert {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #dc2626;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin-top: 16px;
+        text-align: center;
+    }
+
+    .login-footer-links {
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid #f1f5f9;
+        text-align: center;
+        font-size: 0.88rem;
+        color: #64748b;
+    }
+
+        .login-footer-links a {
+            color: #2557A7;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+            .login-footer-links a:hover {
+                text-decoration: underline;
+            }
+</style>
+
+<div class="login-page-wrapper">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-icon-badge">
+                <i class="fa fa-lock"></i>
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to your NextHire account to continue</p>
+        </div>
+
+        @using (Html.BeginForm("Login_Click", "Login", FormMethod.Post))
+        {
+            <div class="login-form-group">
+                <label>Username</label>
+                <div class="login-input-wrap">
+                    <i class="fa fa-user"></i>
+                    @Html.TextBoxFor(m => m.username, new { placeholder = "Enter your username", required = "required" })
+                </div>
+            </div>
+
+            <div class="login-form-group">
+                <label>Password</label>
+                <div class="login-input-wrap">
+                    <i class="fa fa-key"></i>
+                    @Html.PasswordFor(m => m.password, new { placeholder = "Enter your password", required = "required" })
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login-submit">
+                Sign In <i class="fa fa-arrow-right ms-1"></i>
+            </button>
+
+            if (Model != null && !string.IsNullOrEmpty(Model.logmsg))
+            {
+                <div class="login-error-alert">
+                    <i class="fa fa-exclamation-circle me-1"></i> @Model.logmsg
+                </div>
+            }
+        }
+
+        <div class="login-footer-links">
+            Don't have an account yet?<br />
+            <a href="@Url.Action("Candidate_Pageload", "CandidateReg")">Register as Candidate</a>
+            &nbsp;&bull;&nbsp;
+            <a href="@Url.Action("Company_Pageload", "CompanyReg")">Register as Company</a>
+        </div>
+    </div>
+</div>

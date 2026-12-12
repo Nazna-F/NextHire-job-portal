@@ -1,0 +1,268 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - NextHire</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- Bootstrap & Template Stylesheet -->
+    <link href="@Url.Content("~/Template/css/bootstrap.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Template/css/style.css")" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary: #2557A7;
+            --light: #F3F2F1;
+            --dark: #2D2D2D;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #2D2D2D;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Force Pure Blue Everywhere (Override Template Green) */
+        .indeed-blue,
+        .text-primary {
+            color: #2557A7 !important;
+        }
+
+        .bg-primary {
+            background-color: #2557A7 !important;
+        }
+
+        .btn-indeed,
+        .btn-primary {
+            background-color: #2557A7 !important;
+            border-color: #2557A7 !important;
+            color: #ffffff !important;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+        }
+
+            .btn-indeed:hover,
+            .btn-primary:hover {
+                background-color: #164081 !important;
+                border-color: #164081 !important;
+                color: #ffffff !important;
+            }
+
+        .top-nav {
+            border-bottom: 1px solid #E4E2E0;
+            background-color: #ffffff;
+            min-height: 68px;
+        }
+
+        .nav-link-custom {
+            color: #2D2D2D !important;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 22px 14px !important;
+            border-bottom: 3px solid transparent;
+        }
+
+            .nav-link-custom:hover,
+            .nav-link-custom.active {
+                border-bottom: 3px solid #2557A7;
+                color: #2557A7 !important;
+            }
+
+        .signin-link {
+            color: #2557A7 !important;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+            .signin-link:hover {
+                text-decoration: underline;
+                color: #164081 !important;
+            }
+
+        .employer-link {
+            color: #2D2D2D !important;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+            .employer-link:hover {
+                color: #2557A7 !important;
+            }
+
+        /* Automatic Clean Blue Styling for All Inner Forms (Login, Register, Add Job) */
+        .inner-form input[type="text"],
+        .inner-form input[type="password"],
+        .inner-form input[type="email"],
+        .inner-form input[type="number"],
+        .inner-form input[type="date"],
+        .inner-form textarea,
+        .inner-form select {
+            width: 100%;
+            max-width: 440px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            border: 1px solid #767676;
+            border-radius: 8px;
+            font-size: 15px;
+            display: block;
+        }
+
+            .inner-form input:focus,
+            .inner-form textarea:focus,
+            .inner-form select:focus {
+                border-color: #2557A7;
+                outline: none;
+                box-shadow: 0 0 0 3px rgba(37, 87, 167, 0.2);
+            }
+
+        .inner-form input[type="submit"],
+        .inner-form button[type="submit"] {
+            background-color: #2557A7;
+            color: #ffffff;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+            .inner-form input[type="submit"]:hover,
+            .inner-form button[type="submit"]:hover {
+                background-color: #164081;
+            }
+
+        .inner-form label {
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: inline-block;
+            color: #2D2D2D;
+        }
+        .nexthire-navbar {
+            background-color: #ffffff;
+            height: 66px;
+            padding: 0;
+            border-bottom: 1px solid #e2e8f0 !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+        }
+
+            .nexthire-navbar .nav-inner {
+                max-width: 100%;
+                width: 100%;
+                padding: 0 32px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .nexthire-navbar .navbar-brand {
+                font-size: 22px;
+                font-weight: 800;
+                color: #2557A7 !important;
+                letter-spacing: -0.4px;
+                padding: 0;
+                margin: 0;
+            }
+
+            .nexthire-navbar .nav-link {
+                color: #334155 !important;
+                font-size: 13.5px;
+                font-weight: 500;
+                text-transform: none !important;
+                padding: 6px 14px !important;
+            }
+
+                .nexthire-navbar .nav-link:hover {
+                    color: #2557A7 !important;
+                }
+
+        .nav-divider {
+            width: 1px;
+            height: 18px;
+            background-color: #cbd5e1;
+            margin: 0 10px;
+        }
+
+        /* Clean outlined pill instead of heavy solid box */
+        .btn-nav-login {
+            background-color: transparent !important;
+            color: #2557A7 !important;
+            border: 1.5px solid #2557A7 !important;
+            font-size: 13.5px !important;
+            font-weight: 600 !important;
+            padding: 5px 18px !important;
+            height: auto !important;
+            line-height: 1.4 !important;
+            border-radius: 50px !important;
+            text-decoration: none !important;
+            display: inline-flex;
+            align-items: center;
+            margin-left: 6px !important;
+            transition: all 0.2s ease;
+        }
+
+            .btn-nav-login:hover {
+                background-color: #2557A7 !important;
+                color: #ffffff !important;
+            }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- Navbar Start -->
+    <!-- Slim Technopark-Style Navbar -->
+    <nav class="navbar navbar-expand-lg nexthire-navbar sticky-top">
+        <div class="nav-inner">
+            <a href="@Url.Action("Index", "Home")" class="navbar-brand">
+                NextHire
+            </a>
+
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto d-flex align-items-center">
+                    <a href="@Url.Action("Index", "Home")" class="nav-item nav-link">Home</a>
+                    <a href="@Url.Action("Insert_Pageload", "CandidateReg")" class="nav-item nav-link">Register as Candidate</a>
+                    <a href="@Url.Action("Insert_Pageload", "CompanyReg")" class="nav-item nav-link">Register as Company</a>
+                    <div class="nav-divider d-none d-lg-block"></div>
+                    <a href="@Url.Action("Login_Pageload", "Login")" class="btn-nav-login">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Page Content -->
+    <main class="container-fluid px-4 py-4 flex-grow-1 inner-form">
+        @RenderBody()
+    </main>
+
+    <!-- Minimal Footer Start -->
+    <!-- Clean Footer Start -->
+    <footer class="bg-white border-top mt-5 py-3 px-4">
+        <div class="container-fluid d-flex flex-column flex-md-row justify-content-between align-items-center text-muted" style="font-size: 14px;">
+            <div>&copy; @DateTime.Now.Year <strong>NextHire</strong>. All Rights Reserved.</div>
+            <div>Connecting Talent with Opportunity</div>
+        </div>
+    </footer>
+    <!-- Clean Footer End -->
+    <!-- Minimal Footer End -->
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

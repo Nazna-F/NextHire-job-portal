@@ -1,0 +1,250 @@
+﻿@model JobSearchMVC.Models.JobInsertCls
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Post a New Job - NextHire</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #e8f1fc 0%, #f8fafd 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 36px 16px 60px;
+            color: #0f172a;
+        }
+
+        .post-job-container {
+            max-width: 740px;
+            margin: 0 auto;
+        }
+
+        .back-link-row {
+            margin-bottom: 18px;
+        }
+
+        .btn-back-dashboard {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #2557A7;
+            background: #ffffff;
+            border: 1px solid #dbeafe;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            transition: all 0.2s ease;
+        }
+
+            .btn-back-dashboard:hover {
+                background: #2557A7;
+                color: #ffffff;
+                border-color: #2557A7;
+            }
+
+        .job-form-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #2557A7;
+            border-radius: 16px;
+            padding: 34px 36px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+        }
+
+        .form-card-header {
+            margin-bottom: 26px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+            .form-card-header h2 {
+                font-size: 1.55rem;
+                font-weight: 800;
+                margin: 0 0 6px;
+                color: #0f172a;
+            }
+
+            .form-card-header p {
+                margin: 0;
+                font-size: 0.92rem;
+                color: #64748b;
+            }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group-full {
+            grid-column: 1 / -1;
+        }
+
+        .field-box label {
+            display: block;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .field-box input,
+        .field-box textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.94rem;
+            color: #1e293b;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .field-box input {
+            height: 44px;
+        }
+
+        .field-box textarea {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+            .field-box input:focus,
+            .field-box textarea:focus {
+                outline: none;
+                border-color: #2557A7;
+                box-shadow: 0 0 0 3px rgba(37, 87, 167, 0.14);
+            }
+
+        .form-actions-row {
+            margin-top: 26px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-publish-job {
+            background-color: #2557A7;
+            color: #ffffff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s ease;
+        }
+
+            .btn-publish-job:hover {
+                background-color: #164081;
+            }
+
+        .success-msg {
+            margin-top: 16px;
+            padding: 10px 14px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1d4ed8;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        @@media (max-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .job-form-card {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="post-job-container">
+        <div class="back-link-row">
+            <a href="@Url.Action("CompanyHome", "Login")" class="btn-back-dashboard">
+                <i class="fa fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="job-form-card">
+            <div class="form-card-header">
+                <h2>Post a New Job</h2>
+                <p>Fill in the role details below to publish an opening on NextHire</p>
+            </div>
+
+            <!-- Update "Job_Click" below if your POST action in JobInsertController has a different name -->
+            @using (Html.BeginForm("Job_Click", "JobInsert", FormMethod.Post))
+            {
+                <div class="form-grid">
+                    <div class="field-box form-group-full">
+                        <label>Job Title</label>
+                        @Html.TextBoxFor(m => m.title, new { placeholder = "e.g. Python Backend Developer", required = "required" })
+                    </div>
+
+                    <div class="field-box form-group-full">
+                        <label>Description</label>
+                        @Html.TextAreaFor(m => m.description, new { placeholder = "Describe role responsibilities and day-to-day work...", required = "required" })
+                    </div>
+
+                    <div class="field-box">
+                        <label>Salary (per month)</label>
+                        @Html.TextBoxFor(m => m.salary, new { placeholder = "e.g. 32000" })
+                    </div>
+
+                    <div class="field-box">
+                        <label>Experience</label>
+                        @Html.TextBoxFor(m => m.experience, new { placeholder = "e.g. 0-2 Years" })
+                    </div>
+
+                    <div class="field-box">
+                        <label>Location</label>
+                        @Html.TextBoxFor(m => m.location, new { placeholder = "e.g. Kochi, Kerala" })
+                    </div>
+
+                    <div class="field-box">
+                        <label>Last Date to Apply</label>
+                        @Html.TextBoxFor(m => m.lastdate, new { type = "date" })
+                    </div>
+
+                    <div class="field-box form-group-full">
+                        <label>Skills</label>
+                        @Html.TextBoxFor(m => m.skills, new { placeholder = "e.g. Python, Django, REST APIs, SQL" })
+                    </div>
+
+                    <div class="field-box form-group-full">
+                        <label>Requirements</label>
+                        @Html.TextAreaFor(m => m.requirements, new { placeholder = "Qualifications, degree, or must-have background..." })
+                    </div>
+                </div>
+
+                <div class="form-actions-row">
+                    <button type="submit" class="btn-publish-job">
+                        <i class="fa fa-paper-plane"></i> Publish Job
+                    </button>
+                </div>            }
+            }
+        </div>
+    </div>
+</body>
+</html>
